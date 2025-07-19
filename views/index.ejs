@@ -7,5 +7,8 @@
 </head>
 <body>
     <h1>PokeSearch TCG</h1>
+    <% cards.forEach(card => { %>
+        <img src="<%= card.image %>/low.jpg" alt="<%= card.name %> card" loading="lazy" />
+    <% }); %>
 </body>
 </html>
