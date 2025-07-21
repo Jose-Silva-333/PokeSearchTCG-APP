@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= card.name %>'s details</title>
+</head>
+<body>
+    <h2><%= card.name %></h2>
+    <img src="<%= card.image %>/high.webp" alt="<%= card.name %> card" loading="lazy" />
+    <ul>
+        <li>Category: <%= card.category %></li>
+        <% if(locals.card.illustrator) { %>
+            <li>Illustrator: <%= card.illustrator %></li>
+        <% } %>
+        <% if(locals.card.rarity) { %>
+            <li>Rarity: <%= card.rarity %></li>
+        <% } %>
+        <li>Set: <%= card.set.name %></li>
+
+        <% if (card.category === "Pokemon") {%>
+            <% if(locals.card.hp) { %>
+                <li>HP: <%= card.hp %></li>
+            <% } %>
+        
+        <% } else if ((card.category === "Trainer")) {%>
+
+        <% } else if ((card.category === "Energy")) {%>
+
+        <% } %>
+    </ul>
+</body>
+</html>

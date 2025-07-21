@@ -6,9 +6,11 @@
     <title>PokeSearch TCG</title>
 </head>
 <body>
-    <h1>PokeSearch TCG</h1>
+    <h2>PokeSearch TCG</h2>
     <% cards.forEach(card => { %>
-        <img src="<%= card.image %>/low.jpg" alt="<%= card.name %> card" loading="lazy" />
+        <a href="/details/<%= card.id %>">
+            <img src="<%= card.image %>/low.webp" alt="<%= card.name %> card" loading="lazy"/>
+        </a>
     <% }); %>
 </body>
 </html>

@@ -9,6 +9,18 @@ const API_URL = "https://api.tcgdex.net/v2";
 app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
 
+app.get("/details/:id", async (req, res) => {
+    const cardId = req.params.id;
+    try {
+        const result = await axios.get(API_URL + "/en/cards/" + cardId);
+        res.render("card-details.ejs", { card: result.data });
+    }
+    catch (error) {
+        console.log(error.responde.data);
+        res.status(500);
+    }
+})
+
 app.get("/", async (req, res) => {
     try {
         const result = await axios.get(API_URL + "/en/cards?image=notnull:");
