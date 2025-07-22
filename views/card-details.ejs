@@ -18,15 +18,88 @@
         <% } %>
         <li>Set: <%= card.set.name %></li>
 
-        <% if (card.category === "Pokemon") {%>
-            <% if(locals.card.hp) { %>
+        <!-- Pokemon category cards -->
+        <% if(locals.card.hp) { %>
                 <li>HP: <%= card.hp %></li>
-            <% } %>
-        
-        <% } else if ((card.category === "Trainer")) {%>
+        <% } %>
+        <% if(locals.card.types) { %>
+            <li>Types:
+                <ul>
+                <% card.types.forEach(type => { %>
+                    <li><%= type  %></li>
+                <% }); %>
+                </ul>
+            </li>
+        <% } %>
+        <% if(locals.card.evolveFrom) { %>
+                <li>Evolves from: <%= card.evolveFrom %></li>
+        <% } %>
+        <% if(locals.card.description) { %>
+                <li>Description: <%= card.description %></li>
+        <% } %>
+        <% if(locals.card.abilities) { %>
+            <li>Abilities:
+                <ul>
+                <% card.abilities.forEach(ability => { %>
+                    <li><%= ability.name %> - <%= ability.effect %></li>
+                <% }); %>
+                </ul>
+            </li>
+        <% } %>
+        <% if(locals.card.attacks) { %>
+            <li>Moves:
+                <ul>
+                <% card.attacks.forEach(attack => { %>
+                    <li><%= attack.name %>
+                        <ul>
+                            <% if(attack.damage) { %>
+                                <li>Damage: <%= attack.damage %></li>
+                            <% } %>
+                            <% if(attack.effect) { %>
+                                <li>Description: <%= attack.effect %></li>
+                            <% } %>
+                            <li>Cost: 
+                                <% attack.cost.forEach(energy => { %>
+                                    <%= energy %>
+                                <% }); %>
+                            </li>
+                        </ul>
+                    </li>
+                <% }); %>
+                </ul>
+            </li>
+        <% } %>
+        <% if(locals.card.weaknesses) { %>
+            <li>Weaknesses:
+                <ul>
+                <% card.weaknesses.forEach(weakness => { %>
+                    <li>From <%= weakness.type %> type pokemon takes <%= weakness.value %> damage.</li>
+                <% }); %>
+                </ul>
+            </li>
+        <% } %>
+        <% if(locals.card.resistances) { %>
+            <li>Resistances:
+                <ul>
+                <% card.resistances.forEach(resistance => { %>
+                    <li>From <%= resistance.type %> type pokemon takes <%= resistance.value %> damage.</li>
+                <% }); %>
+                </ul>
+            </li>
+        <% } %>
+        <% if(locals.card.retreat) { %>
+            <li>Retreat cost: <%= card.retreat %> energy</li>
+        <% } %>
 
-        <% } else if ((card.category === "Energy")) {%>
-
+        <!-- Other category cards -->
+        <% if(locals.card.trainerType) { %>
+            <li>Trainer type: <%= card.trainerType %></li>
+        <% } %>
+        <% if(locals.card.energyType) { %>
+            <li>Energy type: <%= card.energyType %></li>
+        <% } %>
+        <% if(locals.card.effect) { %>
+            <li>Card effect: <%= card.effect %></li>
         <% } %>
     </ul>
 </body>
