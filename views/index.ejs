@@ -6,10 +6,10 @@
     <title>PokeSearch TCG</title>
 </head>
 <body>
-    <h2>PokeSearch TCG</h2>
-    <form id="cardForm" method="post">
-        <input type="text" id="searchInput" name="search" placeholder="Enter Card Name">
-        <input id="search" type="submit" value="Search" formaction="/search">
+    <a href="/"><h2>PokeSearch TCG</h2></a>
+    <form id="cardForm" method="get" action="/search">
+        <input type="text" name="search" placeholder="Enter Card Name" required>
+        <input type="submit" value="Search">
     </form>
     <% cards.forEach(card => { %>
         <a href="/details/<%= card.id %>">

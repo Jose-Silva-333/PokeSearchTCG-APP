@@ -6,11 +6,11 @@
     <title>PokeSearch TCG</title>
 </head>
 <body>
-    <h2>PokeSearch TCG</h2>
+    <a href="/"><h2>PokeSearch TCG</h2></a>
     <h2>Search results for <%= search %></h2>
-    <form id="cardForm" method="post">
-        <input type="text" id="searchInput" name="search" placeholder="Enter Card Name">
-        <input id="search" type="submit" value="Search" formaction="/search">
+    <form id="cardForm" method="get" action="/search">
+        <input type="text" name="search" value="<%= search %>" placeholder="Enter Card Name" required>
+        <input type="submit" value="Search">
     </form>
     <% if(locals.cards.length !== 0) { %>
         <% cards.forEach(card => { %>
@@ -21,5 +21,16 @@
     <% } else { %>
         <h3>No cards to display.</h3>
     <% } %>
+
+    <% if (currentPage > 1) { %>
+        <a href="/search?search=<%= search %>&page=<%= currentPage - 1 %>">Previous</a>
+    <% } %>
+
+    <span> Page <%= currentPage %> </span>
+
+    <% if (cards.length === 9) { %>
+        <a href="/search?search=<%= search %>&page=<%= currentPage + 1 %>">Next</a>
+    <% } %>
+    
 </body>
 </html>
