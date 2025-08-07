@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokeSearch TCG</title>
-</head>
-<body>
-    <a href="/"><h2>PokeSearch TCG</h2></a>
+
+<%- include("partials/header.ejs") %>
+
     <h2><%= card.name %>'s details</h2>
     <img src="<%= card.image %>/high.webp" alt="<%= card.name %> card" loading="lazy" />
     <ul>
