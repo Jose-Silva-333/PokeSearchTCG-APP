@@ -53,10 +53,14 @@
                             <% if(attack.effect) { %>
                                 <li>Description: <%= attack.effect %></li>
                             <% } %>
-                            <li>Cost: 
-                                <% attack.cost.forEach(energy => { %>
-                                    <%= energy %>
-                                <% }); %>
+                            <li>Cost:
+                                <% if(attack.cost) { %>
+                                        <% attack.cost.forEach(energy => { %>
+                                        <%= energy %>
+                                    <% }); %>
+                                <% } else { %>
+                                    No cost
+                                <% } %>
                             </li>
                         </ul>
                     </li>

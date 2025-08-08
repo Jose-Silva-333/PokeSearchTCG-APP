@@ -1,11 +1,30 @@
+html {
+    font-size: 100%;
+}
+
 body {
     margin: 0;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    background-color: #EEF2FF;
 }
 
 h2 {
     margin: 0;
+}
+
+h3 {
+    margin: 0;
+}
+
+hr {
+    width: 90%;
+    border: 1px solid #CDDEFF;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
 }
 
 #navbar {
@@ -15,17 +34,82 @@ h2 {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2.5rem 1rem 2.5rem;
+    padding: 0.6rem 3rem 0.6rem 3rem;
     background-color: #CDDEFF;
+    border-bottom: #676FA3;
+    border-bottom-style: solid;
+    border-bottom-width: 0.1rem;
 }
 
 #navbar img {
     margin: 0 0.5rem 0 0.5rem;
-    height: 45px;
+    height: 40px;
 }
 
 .row {
     display: flex;
     flex-direction: row;
     align-items: center;
+}
+
+.font-1 {
+    font-family: "Nunito", sans-serif;
+}
+
+.font-2 {
+    font-family: "Allerta Stencil", sans-serif;
+}
+
+.font-3 {
+    font-family: "Poltawski Nowy", serif;
+}
+
+.title {
+    font-weight: 550;
+}
+
+.red {
+    color: #FF5959;
+}
+
+.dark-blue {
+    color: #676FA3;
+}
+
+.hero {
+    justify-content: space-around;
+}
+
+.container {
+    padding: 2rem 8rem 2rem 8rem;
+}
+
+.hero .title {
+    font-size: 4rem;
+    margin: 1rem 0 1rem 0;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.cards {
+    justify-content: center;
+    margin: 1rem 0 1rem 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
 }

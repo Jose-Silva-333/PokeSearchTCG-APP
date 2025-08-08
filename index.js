@@ -15,7 +15,7 @@ app.get("/search", async (req, res) => {
             params: {
                 name: cardName,
                 "image": "notnull:",
-                "pagination:itemsPerPage": 9,
+                "pagination:itemsPerPage": 8,
                 "pagination:page": page
             }
         });
@@ -52,7 +52,7 @@ app.get("/", async (req, res) => {
         });
         const data = result.data;
         var selection = []
-        for( let i = 0; i < 9; i++){
+        for( let i = 0; i < 8; i++){
             selection.push(data[Math.floor(Math.random() * data.length)]);
         }
         res.render("index.ejs", { cards: selection });
