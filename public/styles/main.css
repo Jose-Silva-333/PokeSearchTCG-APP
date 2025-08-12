@@ -11,6 +11,7 @@ body {
 
 h2 {
     margin: 0;
+    font-size: 1.8rem;
 }
 
 h3 {
@@ -49,7 +50,6 @@ a {
 .row {
     display: flex;
     flex-direction: row;
-    align-items: center;
 }
 
 .font-1 {
@@ -76,12 +76,15 @@ a {
     color: #676FA3;
 }
 
-.hero {
-    justify-content: space-around;
-}
-
 .container {
     padding: 2rem 8rem 2rem 8rem;
+}
+
+.hero {
+    justify-content: space-around;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    align-items: center;
 }
 
 .hero .title {
@@ -104,7 +107,7 @@ h3 {
 
 .cards {
     justify-content: center;
-    margin: 1rem 0 1rem 0;
+    margin: 1.5rem 0 1.5rem 0;
 }
 
 .card-grid {
@@ -112,4 +115,49 @@ h3 {
     grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     gap: 1rem;
+}
+
+.right {
+    text-align: right;
+    margin-bottom: 2rem;
+}
+
+#footer {
+    background-color: #CDDEFF;
+    border-top: #676FA3;
+    border-top-style: solid;
+    border-top-width: 0.1rem;
+    justify-content: space-between;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#footer img {
+    height: 30px;
+}
+
+.big {
+    font-size: 1.6rem;
+}
+
+.medium {
+    font-size: 1.4rem;
+}
+
+#footer .big {
+    margin: 0;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.less-width {
+    max-width: 500px;
+}
+
+.margin {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
 }

@@ -55,7 +55,7 @@ app.get("/", async (req, res) => {
         for( let i = 0; i < 8; i++){
             selection.push(data[Math.floor(Math.random() * data.length)]);
         }
-        res.render("index.ejs", { cards: selection });
+        res.render("index.ejs", { cards: selection, cardsNumber: data.length });
     }
     catch (error) {
         console.log(error.response.data);
