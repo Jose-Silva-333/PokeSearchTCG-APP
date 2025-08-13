@@ -2,10 +2,6 @@
 <%- include("partials/header.ejs") %>
 
     <h2>Search results for <%= search %></h2>
-    <form id="cardForm" method="get" action="/search">
-        <input type="text" name="search" value="<%= search %>" placeholder="Enter Card Name" required>
-        <input type="submit" value="Search">
-    </form>
     <% if(locals.cards.length !== 0) { %>
         <% cards.forEach(card => { %>
             <a href="/details/<%= card.id %>">
