@@ -1,25 +1,41 @@
 
 <%- include("partials/header.ejs") %>
 
-    <h2>Search results for <%= search %></h2>
-    <% if(locals.cards.length !== 0) { %>
-        <% cards.forEach(card => { %>
-            <a href="/details/<%= card.id %>">
-                <img src="<%= card.image %>/low.webp" alt="<%= card.name %> card" loading="lazy"/>
-            </a>
-        <% }); %>
-    <% } else { %>
-        <h3>No cards to display.</h3>
-    <% } %>
+    <div class="container">
+        <h3 class="font-1 dark-blue bold">Search results for <span class="red"><%= search %></span></h3>
+        <div class="row cards">
+            <% if(locals.cards.length <= 4){ %>
+            <div class="card-grid2">
+            <% } else { %>
+            <div class="card-grid1">
+            <% } %>
+                <% if(locals.cards.length !== 0) { %>
+                    <% cards.forEach(card => { %>
+                        <a class="card" href="/details/<%= card.id %>">
+                            <img src="<%= card.image %>/low.webp" alt="<%= card.name %> card" loading="lazy"/>
+                        </a>
+                    <% }); %>
+                <% } else { %>
+                    <h3 class="font-1 dark-blue bold page">No cards to display.</h3>
+                <% } %>
+            </div>
+        </div>
 
-    <% if (currentPage > 1) { %>
-        <a href="/search?search=<%= search %>&page=<%= currentPage - 1 %>">Previous</a>
-    <% } %>
+        <div class="row pagination font-1 dark-blue">
 
-    <span> Page <%= currentPage %> </span>
+            <% if (currentPage > 1) { %>
+                <a href="/search?search=<%= search %>&page=<%= currentPage - 1 %>" aria-label="Previous Page">&lt;</a>
+            <% } %>
 
-    <% if (cards.length === 8) { %>
-        <a href="/search?search=<%= search %>&page=<%= currentPage + 1 %>">Next</a>
-    <% } %>
+            <% if(locals.cards.length !== 0) { %>
+            <span>Page <%= currentPage %></span>
+            <% } %>
+
+            <% if (cards.length === 8) { %>
+                <a href="/search?search=<%= search %>&page=<%= currentPage + 1 %>" aria-label="Next Page">&gt;</a>
+            <% } %>
+
+        </div>
+    </div>
     
 <%- include("partials/footer.ejs") %>
