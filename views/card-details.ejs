@@ -63,10 +63,10 @@
                             <% card.attacks.forEach(attack => { %>
                             <li>
                                 <strong><%= attack.name %></strong>
-                                <ul>
-                                <% if(attack.damage) { %><li>Damage: <%= attack.damage %></li><% } %>
-                                <% if(attack.effect) { %><li>Description: <%= attack.effect %></li><% } %>
-                                <li>Cost: <%= attack.cost ? attack.cost.join(", ") : "No cost" %></li>
+                                <ul class="move-desc">
+                                <% if(attack.damage) { %><li><strong>Damage:</strong> <%= attack.damage %></li><% } %>
+                                <% if(attack.effect) { %><li><strong>Description:</strong> <%= attack.effect %></li><% } %>
+                                <li><strong>Cost:</strong> <%= attack.cost ? attack.cost.join(", ") : "No cost" %></li>
                                 </ul>
                             </li>
                             <% }); %>
